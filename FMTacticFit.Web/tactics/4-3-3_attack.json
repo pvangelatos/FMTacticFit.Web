@@ -1,0 +1,61 @@
+﻿{
+  "Name": "4-3-3 Attack",
+  "Formation": "4-3-3",
+  "Positions": [
+    {
+      "PositionCode": "GK",
+      "Role": "Goalkeeper",
+      "Label": "Goalkeeper"
+    },
+    {
+      "PositionCode": "DR",
+      "Role": "FullBack",
+      "Label": "Right Back"
+    },
+    {
+      "PositionCode": "DC",
+      "Role": "CentreBack",
+      "Label": "Centre Back (R)"
+    },
+    {
+      "PositionCode": "DC",
+      "Role": "CentreBack",
+      "Label": "Centre Back (L)"
+    },
+    {
+      "PositionCode": "DL",
+      "Role": "FullBack",
+      "Label": "Left Back"
+    },
+    {
+      "PositionCode": "MC",
+      "Role": "BallWinningMid",
+      "Label": "Defensive Mid"
+    },
+    {
+      "PositionCode": "MC",
+      "Role": "AdvancedPlaymaker",
+      "Label": "Central Mid (R)"
+    },
+    {
+      "PositionCode": "MC",
+      "Role": "AdvancedPlaymaker",
+      "Label": "Central Mid (L)"
+    },
+    {
+      "PositionCode": "AMR",
+      "Role": "Winger",
+      "Label": "Right Winger"
+    },
+    {
+      "PositionCode": "AML",
+      "Role": "Winger",
+      "Label": "Left Winger"
+    },
+    {
+      "PositionCode": "ST",
+      "Role": "Striker",
+      "Label": "Striker"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "FM Tactic Fit Analyzer";
+}
+
+<div class="container mt-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4">⚽ FM Tactic Fit Analyzer</h1>
+        <p class="lead text-muted">
+            Ανέβασε το scouting report σου, επίλεξε τακτική και δες
+            ποιος παίκτης ταιριάζει σε κάθε θέση.
+        </p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+
+                    <form method="post" enctype="multipart/form-data">
+                        @Html.AntiForgeryToken()
+
+                        <!-- Scouting Report Upload -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">
+                                📄 Scouting Report (HTML)
+                            </label>
+                            <input type="file"
+                                   name="scoutingReport"
+                                   accept=".html"
+                                   class="form-control" />
+                        </div>
+
+                        <!-- Tactic Selection -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">
+                                🗂️ Επίλεξε Τακτική
+                            </label>
+                            <select name="tacticFileName"
+                                    class="form-select">
+                                @foreach (var tactic in Model.AvailableTactics)
+                                {
+                                    <option value="@tactic.FileName">
+                                        @tactic.DisplayName
+                                    </option>
+                                }
+                            </select>
+                        </div>
+
+                        <!-- Top N Candidates -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">
+                                🏆 Top υποψήφιοι ανά θέση
+                            </label>
+                            <select name="topN" class="form-select">
+                                <option value="3">Top 3</option>
+                                <option value="5" selected>Top 5</option>
+                                <option value="10">Top 10</option>
+                            </select>
+                        </div>
+
+                        @if (Model.ErrorMessage != null)
+                        {
+                            <div class="alert alert-danger">
+                                @Model.ErrorMessage
+                            </div>
+                        }
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                🔍 Ανάλυση Τακτικής
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

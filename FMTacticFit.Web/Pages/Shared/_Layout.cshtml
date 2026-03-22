@@ -1,0 +1,39 @@
+﻿<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — FM Tactic Fit</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                ⚽ FM Tactic Fit Analyzer
+            </a>
+            <span class="text-secondary small">
+                Find the perfect player for every position
+            </span>
+        </div>
+    </nav>
+
+    <main class="pb-5">
+        @RenderBody()
+    </main>
+
+    <footer class="border-top bg-dark text-white text-center py-3 mt-5">
+        <small>
+            FM Tactic Fit Analyzer — Built with ASP.NET Core & C# |
+            <a href="https://github.com/YOUR_USERNAME/FMTacticFit.Web"
+               class="text-white">GitHub</a>
+        </small>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

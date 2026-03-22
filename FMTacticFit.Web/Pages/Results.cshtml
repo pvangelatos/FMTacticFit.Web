@@ -1,0 +1,88 @@
+﻿@page
+@model ResultsModel
+@{
+    ViewData["Title"] = "Αποτελέσματα Τακτικής";
+}
+
+<div class="container mt-4">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>🗂️ @Model.TacticName</h2>
+            <span class="text-muted">
+                @Model.PlayerCount παίκτες αναλύθηκαν
+            </span>
+        </div>
+        <a href="/" class="btn btn-outline-secondary">
+            ← Νέα Ανάλυση
+        </a>
+    </div>
+
+    <!-- Αποτελέσματα ανά θέση -->
+    @foreach (var result in Model.Results)
+    {
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-dark text-white">
+                <div class="d-flex justify-content-between">
+                    <h5 class="mb-0">
+                        📍 @result.Position.Label
+                    </h5>
+                    <span class="badge bg-secondary">
+                        @result.Position.PositionCode — @result.Position.Role
+                    </span>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-hover table-striped mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>#</th>
+                            <th>Όνομα</th>
+                            <th>Ηλ.</th>
+                            <th>Ομάδα</th>
+                            <th>Θέση</th>
+                            <th>Fit Score</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < result.TopCandidates.Count; i++)
+                        {
+                            var fit = result.TopCandidates[i];
+                            var score = fit.FitScore;
+                            var color = score >= 85 ? "bg-success"
+                                       : score >= 70 ? "bg-warning"
+                                       : "bg-danger";
+                            <tr class="@(i == 0 ? "table-success" : "")">
+                                <td class="fw-bold">
+                                    @(i == 0 ? "⭐" : (i + 1).ToString())
+                                </td>
+                                <td class="fw-bold">@fit.Player.Name</td>
+                                <td>@fit.Player.Age</td>
+                                <td>@fit.Player.Club</td>
+                                <td>
+                                    <span class="badge bg-secondary">
+                                        @fit.Player.Position
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="progress"
+                                             style="width:120px; height:20px;">
+                                            <div class="progress-bar @color"
+                                                 style="width:@score.ToString("F0")%">
+                                            </div>
+                                        </div>
+                                        <span class="fw-bold">
+                                            @score.ToString("F1")
+                                        </span>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>
